@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANKARALUXE | Luxury Ankara Fashion</title>
+  <!-- Old English Font from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background:
+        repeating-linear-gradient(135deg, #521c5b 0 40px, #e94c87 40px 80px, #399d9c 80px 120px, #221c26 120px 160px),
+        repeating-linear-gradient(45deg, #e94c87 0 30px, #399d9c 30px 60px, #521c5b 60px 90px, #e94c87 90px 120px);
+      background-blend-mode: multiply;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      font-size: 17px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    header {
+      background: linear-gradient(to right, #e94c87, #399d9c);
+      padding: 30px 10px;
+      color: #23213c;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'UnifrakturCook', 'Old English Text MT', cursive;
+      font-size: 2.2em;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      color: #23213c;
+      text-shadow: 1px 2px 10px #e94c8780;
+    }
+    header p {
+      font-size: 1.06em;
+      color: #e94c87;
+      letter-spacing: 0.5px;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 0;
+    }
+    nav {
+      background: #399d9c;
+      padding: 13px 5px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      display: inline-block;
+      color: #23213c;
+      margin: 0 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s, background 0.3s;
+      border-radius: 5px;
+      padding: 6px 13px;
+      font-size: 1em;
+    }
+    nav a:hover {
+      color: #fffbe6;
+      background: #e94c87;
+    }
+    .cart-link {
+      float: right;
+      margin-right: 30px;
+      color: #23213c;
+      font-weight: 600;
+      text-decoration: none;
+      background: #e94c87;
+      border-radius: 5px;
+      padding: 6px 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .cart-link:hover {
+      background: #399d9c;
+      color: #fff;
+    }
+    .hero {
+      background: linear-gradient(90deg, #fffbe6 40%, #e94c87 100%);
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #23213c;
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 0 10px;
+      text-shadow: 2px 2px 4px rgba(233,76,135,0.3);
+    }
+    .section {
+      padding: 38px 8px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+    .section h2 {
+      margin-bottom: 26px;
+      color: #e94c87;
+      font-size: 1.25em;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 20px rgba(82,28,91,0.10);
+      transition: transform 0.3s;
+      border: 1px solid #e7d2e9;
+      text-align: left;
+      min-width: 0;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #e94c87;
+      box-shadow: 0 8px 32px #e94c8750;
+    }
+    .card h3 {
+      margin-bottom: 9px;
+      color: #399d9c;
+      font-size: 1.11em;
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: #555;
+      margin-bottom: 9px;
+    }
+    .card .price {
+      color: #e94c87;
+      font-weight: bold;
+      font-size: 1.03em;
+      margin-bottom: 6px;
+      background: #fffbe6;
+      border-radius: 8px;
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid #399d9c;
+    }
+    .card button {
+      background: #e94c87;
+      color: #23213c;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    .card button:hover {
+      background: #399d9c;
+      color: #fff;
+    }
+    .snapchat-box {
+      margin-top: 34px;
+      padding: 18px;
+      background: linear-gradient(90deg, #e94c87 40%, #399d9c 90%);
+      color: #23213c;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #e94c8740;
+      text-align: center;
+      font-size: 1.02em;
+      position: relative;
+    }
+    .snapchat-box .snap {
+      font-size: 1.15em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      background: #fffbe6;
+      color: #399d9c;
+      border-radius: 8px;
+      padding: 7px 18px;
+      display: inline-block;
+      margin-top: 7px;
+      box-shadow: 0 2px 12px #fff4fa85;
+    }
+    .order-section {
+      background: #f9e7f5;
+      padding: 38px 10px;
+      border-top: 4px solid #e94c87;
+      max-width: 900px;
+      margin: 32px auto;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #e94c8740;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .order-form-area {
+      flex: 2 1 370px;
+      min-width: 220px;
+      text-align: left;
+      padding: 10px 8px;
+    }
+    .order-form-area h2 {
+      color: #e94c87;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 500px;
+      margin: auto;
+    }
+    input, select, textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      width: 100%;
+      font-family: inherit;
+    }
+    button {
+      background: #e94c87;
+      color: #23213c;
+      padding: 11px;
+      border: none;
+      font-size: 1.03em;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #399d9c;
+      color: #fff;
+    }
+    .other-area {
+      flex: 1 1 220px;
+      min-width: 180px;
+      background: #d6f2ee;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #399d9c40;
+      padding: 16px 8px;
+      margin-top: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .other-area h2 {
+      color: #399d9c;
+      margin-bottom: 7px;
+      font-size: 1.1em;
+    }
+    .other-area p {
+      margin-bottom: 12px;
+      color: #333;
+      font-size: 1.02em;
+    }
+    .other-area .snapchat-btn {
+      background: #e94c87;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      padding: 10px 18px;
+      margin: 14px 0 0 0;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .other-area .snapchat-btn:hover {
+      background: #399d9c;
+      color: #fff;
+    }
+    .cart-section {
+      background: #f9e7f5;
+      padding: 34px 8px;
+      border-top: 4px solid #e94c87;
+      max-width: 700px;
+      margin: 28px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px #e94c8740;
+      display: none;
+      overflow-x: auto;
+    }
+    .cart-section h2 { color: #e94c87; margin-bottom: 18px; font-size: 1.1em;}
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 17px;
+      font-size: 0.98em;
+    }
+    .cart-table th, .cart-table td {
+      border: 1px solid #eee;
+      padding: 8px;
+      text-align: center;
+      background: #fff;
+    }
+    .cart-table th {
+      background: #e94c87;
+      color: #23213c;
+      font-size: 1em;
+      letter-spacing: 0.03em;
+    }
+    .cart-remove-btn,
+    .cart-qty-btn {
+      background: #e94c87;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+      margin: 0 2px;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+    .cart-remove-btn:hover,
+    .cart-qty-btn:hover {
+      background: #521c5b;
+    }
+    .cart-total {
+      font-weight: bold;
+      font-size: 1.04em;
+      margin-bottom: 14px;
+      color: #399d9c;
+    }
+    button.checkout-btn {
+      background: #399d9c;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 7px;
+      border: none;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button.checkout-btn:hover {
+      background: #e94c87;
+    }
+    footer {
+      background: #212121;
+      color: white;
+      text-align: center;
+      padding: 16px 5px;
+      font-size: 0.95rem;
+      margin-top: 0px;
+    }
+
+    /* Responsive Design for Mobile */
+    @media (max-width: 900px) {
+      header {
+        padding: 20px 2px;
+      }
+      .hero {
+        font-size: 1.2em;
+        height: 120px;
+        padding: 0 6px;
+      }
+      .section, .order-section, .cart-section {
+        padding: 18px 4px;
+      }
+      .order-section {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 2px;
+      }
+      .order-form-area, .other-area {
+        min-width: 160px;
+        padding: 8px 2px;
+      }
+      .cart-table th, .cart-table td {
+        font-size: 0.9em;
+        padding: 6px;
+      }
+      .products {
+        grid-template-columns: 1fr;
+      }
+      nav a {
+        margin: 0 6px;
+        padding: 5px 8px;
+        font-size: 0.97em;
+      }
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+      }
+      header h1 {
+        font-size: 1.35em;
+      }
+      .order-form-area, .other-area {
+        padding: 5px 0px;
+      }
+      .cart-table th, .cart-table td {
+        font-size: 0.88em;
+        padding: 5px;
+      }
+      .snapchat-box {
+        padding: 8px;
+      }
+    }
+    @media (max-width: 440px) {
+      header h1 {
+        font-size: 1em;
+      }
+      .section, .order-section, .cart-section {
+        padding: 7px 0px;
+      }
+      .cart-table th, .cart-table td {
+        font-size: 0.8em;
+        padding: 3px;
+      }
+      .snapchat-box {
+        font-size: 0.9em;
+      }
+      .other-area .snapchat-btn, button {
+        font-size: 0.93em;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ANKARALUXE</h1>
+    <p>Luxury Ankara Styles | Gowns & Trousers</p>
+  </header>
+
+  <nav>
+    <a href="#products">Shop</a>
+    <a href="#order">Order Now</a>
+    <a href="#cart" onclick="showCartSection()">Shopping Cart (<span id="cart-qty">0</span>)</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero">
+    Elevate Your Style with ANKARALUXE ✨<br>Shop premium Ankara gowns & trousers!
+  </div>
+
+  <section class="section" id="products">
+    <h2>Our Ankara Collection</h2>
+    <div class="products" id="products-list">
+      <!-- Product Cards (no images) -->
+    </div>
+    <div class="snapchat-box">
+      <span>Want something special or different? Chat with us on Snapchat!</span>
+      <div class="snap">@ankaraluxe25</div>
+      <div style="font-size:0.98em;margin-top:10px;">Click <a href="https://www.snapchat.com/add/ankaraluxe25" style="color:#399d9c;text-decoration:underline;" target="_blank">here</a> to open Snapchat</div>
+    </div>
+  </section>
+
+  <section class="cart-section" id="cart-section">
+    <h2>Your Shopping Cart</h2>
+    <table class="cart-table" id="cart-table">
+      <!-- Cart Items -->
+    </table>
+    <div class="cart-total" id="cart-total"></div>
+    <button class="checkout-btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+  </section>
+
+  <section class="order-section" id="order">
+    <div class="order-form-area">
+      <h2>Place Your Order</h2>
+      <form id="orderForm" onsubmit="return sendWhatsAppMessage()">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="text" name="address" placeholder="Your Address" required />
+        <input type="text" name="phone" placeholder="Phone Number" required />
+        <select name="product" required>
+          <option value="">Select Product</option>
+          <option value="Blue/Pink Ankara Gown">Blue/Pink Ankara Gown (₦10,000)</option>
+          <option value="Red Ankara Gown">Red Ankara Gown (₦10,000)</option>
+          <option value="Black/White Ankara Trousers">Black/White Ankara Trousers (₦7,000)</option>
+          <option value="Purple Ankara Trousers">Purple Ankara Trousers (₦7,000)</option>
+        </select>
+        <textarea name="details" placeholder="Describe your order..." rows="5"></textarea>
+        <button type="submit">Submit via WhatsApp</button>
+      </form>
+    </div>
+    <div class="other-area">
+      <h2>Want Something Different?</h2>
+      <p>If you'd like a custom order or something not listed in the shop, chat with us directly on Snapchat for a special request!</p>
+      <a href="https://www.snapchat.com/add/ankaraluxe25" class="snapchat-btn" target="_blank">Chat on Snapchat</a>
+      <div style="margin-top:12px;font-size:1.05em;color:#333;">
+        Or call/WhatsApp: <b>08024205101</b>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>📍 Based in Nigeria | 🌍 Delivery Nationwide</p>
+    <p>📞 WhatsApp Orders: 08024205101 | 👻 Snapchat: @ankaraluxe25</p>
+    <p>&copy; 2025 ANKARALUXE. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Product Data (no images)
+    const productsData = [
+      {
+        name: "Blue/Pink Ankara Gown",
+        price: 10000,
+        description: "A vibrant, playful Ankara gown with a fitted smocked bodice and multi-layered ruffled skirt. The fabric features blue and pink geometric patterns."
+      },
+      {
+        name: "Red Ankara Gown",
+        price: 10000,
+        description: "An elegant, bold red Ankara gown with a halter neckline and a full-tiered ruffled skirt. The fabric displays striking white geometric motifs."
+      },
+      {
+        name: "Black/White Ankara Trousers",
+        price: 7000,
+        description: "Wide-leg Ankara trousers in black with white traditional motifs. Perfect for a modern, stylish look with a cultural touch."
+      },
+      {
+        name: "Purple Ankara Trousers",
+        price: 7000,
+        description: "Loose-fit Ankara trousers featuring a blend of purple, pink, blue, and black in a pebble-patterned fabric. Eye-catching and unique!"
+      }
+    ];
+
+    // Shopping Cart Logic
+    let cart = [];
+
+    function renderProducts() {
+      const productsList = document.getElementById('products-list');
+      productsList.innerHTML = '';
+      productsData.forEach((product, idx) => {
+        productsList.innerHTML += `
+          <div class="card">
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="price">₦${product.price.toLocaleString()}</div>
+            <button onclick="addToCart(${idx})">Add to Cart</button>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(idx) {
+      const product = productsData[idx];
+      const found = cart.find(item => item.name === product.name);
+      if (found) {
+        found.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartQty();
+      renderCart();
+      showCartSection();
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartQty();
+      renderCart();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartQty();
+      renderCart();
+    }
+
+    function updateCartQty() {
+      document.getElementById('cart-qty').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function renderCart() {
+      const table = document.getElementById('cart-table');
+      if (cart.length === 0) {
+        table.innerHTML = '<tr><td colspan="5">Your cart is empty.</td></tr>';
+        document.getElementById('cart-total').textContent = '';
+        return;
+      }
+      let rows = `<tr>
+        <th>Name</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>`;
+      let total = 0;
+      cart.forEach((item, idx) => {
+        total += item.price * item.qty;
+        rows += `
+          <tr>
+            <td>${item.name}</td>
+            <td>
+              <button class="cart-qty-btn" onclick="changeCartQty(${idx}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button class="cart-qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            </td>
+            <td>₦${(item.price * item.qty).toLocaleString()}</td>
+            <td>
+              <button class="cart-remove-btn" onclick="removeFromCart(${idx})">Remove</button>
+            </td>
+          </tr>
+        `;
+      });
+      table.innerHTML = rows;
+      document.getElementById('cart-total').textContent = "Total: ₦" + total.toLocaleString();
+    }
+
+    function showCartSection() {
+      document.getElementById('cart-section').style.display = 'block';
+      window.location.hash = "#cart-section";
+      renderCart();
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      let message = "Hello ANKARALUXE! I want to order:\n";
+      let total = 0;
+      cart.forEach(item => {
+        message += `${item.qty} x ${item.name} (₦${item.price.toLocaleString()} each)\n`;
+        total += item.price * item.qty;
+      });
+      message += `Total: ₦${total.toLocaleString()}\n`;
+      message += "My name: \nMy address: \nMy phone: ";
+      const whatsappNumber = "2348024205101";
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
+    function sendWhatsAppMessage() {
+      const name = document.querySelector('input[name="name"]').value;
+      const address = document.querySelector('input[name="address"]').value;
+      const phone = document.querySelector('input[name="phone"]').value;
+      const product = document.querySelector('select[name="product"]').value;
+      const details = document.querySelector('textarea[name="details"]').value;
+
+      if (!name || !phone || !product || !address) {
+        alert('Please fill in all required fields.');
+        return false;
+      }
+
+      const message = `Hello, I'm interested in placing an order at ANKARALUXE.%0A%0A` +
+                      `👤 Name: ${name}%0A🏠 Address: ${address}%0A📞 Phone: ${phone}%0A` +
+                      `🛍️ Product: ${product}%0A📝 Details: ${details}`;
+
+      const whatsappNumber = '2348024205101';
+      const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+      window.open(url, '_blank');
+      return false;
+    }
+
+    renderProducts();
+    updateCartQty();
+
+    // Expose functions for inline button handlers
+    window.changeCartQty = changeCartQty;
+    window.removeFromCart = removeFromCart;
+  </script>
+</body>
+</html>
